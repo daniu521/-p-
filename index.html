@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0a0a0a">
+  <title>文案P图 - 一键生成金句配图</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="文案P图">
+</head>
+<body>
+  <div id="app">
+    <header class="app-header">
+      <h1 class="app-title">文案P图</h1>
+      <p class="app-subtitle">输入文案，一键生成金句配图</p>
+    </header>
+
+    <main class="main-content">
+      <section class="preview-section">
+        <div class="preview-container">
+          <canvas id="previewCanvas"></canvas>
+        </div>
+      </section>
+
+      <section class="input-section">
+        <div class="input-group">
+          <label>头像</label>
+          <div class="avatar-upload">
+            <div class="avatar-preview" id="avatarPreview">
+              <canvas id="avatarCanvas" width="80" height="80"></canvas>
+            </div>
+            <label for="avatarInput" class="avatar-upload-btn">更换头像</label>
+            <input type="file" id="avatarInput" accept="image/*" style="display: none;">
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="titleInput">账号名称</label>
+          <input type="text" id="titleInput" value="灰太狼认知论" placeholder="请输入账号名称">
+        </div>
+
+        <div class="input-group">
+          <label for="textInput">文案内容</label>
+          <textarea id="textInput" rows="6" placeholder="请输入文案，每行一句话&#10;例如：&#10;普通人把时间浪费在短期思考上&#10;浪费在毫无价值的繁重工作上">普通人把时间浪费在短期思考上
+浪费在毫无价值的繁重工作上
+而巴菲特会用一年斟酌判断
+然后用一天采取行动
+他一天的行动可以影响未来几十年</textarea>
+        </div>
+
+        <div class="input-row">
+          <div class="input-group half">
+            <label for="fontSizeInput">字号</label>
+            <input type="range" id="fontSizeInput" min="40" max="80" value="56">
+            <span id="fontSizeValue">56px</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <button id="generateBtn" class="btn btn-primary">
+        <span class="btn-icon">✨</span>
+        生成图片
+      </button>
+      <button id="saveBtn" class="btn btn-secondary" style="display: none;">
+        <span class="btn-icon">💾</span>
+        保存到相册
+      </button>
+    </footer>
+
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+      <div class="loading-spinner"></div>
+      <p>生成中...</p>
+    </div>
+
+    <div id="resultModal" class="result-modal" style="display: none;">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>生成完成</h2>
+          <button id="closeModalBtn" class="close-btn">&times;</button>
+        </div>
+        <div class="modal-body">
+          <canvas id="resultCanvas"></canvas>
+        </div>
+        <div class="modal-footer">
+          <button id="regenerateBtn" class="btn btn-outline">重新编辑</button>
+          <button id="downloadBtn" class="btn btn-primary">保存图片</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
